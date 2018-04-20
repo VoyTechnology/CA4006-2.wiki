@@ -132,6 +132,10 @@ __Response__
 
 ```
 Status: 200 OK
+
+{
+  "id":2
+}
 ```
 
 __Response in case of failure__
