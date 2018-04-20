@@ -1,7 +1,7 @@
 ## List properties
 
 ```
-GET /properties
+GET /api/v1/properties
 ```
 
 __Parameters__
@@ -18,7 +18,7 @@ Status: 200 OK
 
 [
   {
-    "url": "/property/:id",
+    "url": "/property/1",
     "id": 1,
     "name": "Expensive Dublin Shed",
     "asking_price": 400000,
@@ -33,7 +33,7 @@ Status: 200 OK
 ## Login
 
 ```
-POST /login
+POST /api/v1/login
 ```
 
 __Parameters__
@@ -70,7 +70,7 @@ Status: 403 Forbidden
 ## Register
 
 ```
-POST /register
+POST /api/v1/register
 ```
 
 __Parameters__
@@ -106,7 +106,7 @@ Status: 403 Forbidden
 ## Create Property
 
 ```
-POST /property/new
+POST /api/v1/property/new
 ```
 
 __Parameters__
@@ -125,6 +125,8 @@ __Parameters__
 | `alarm` | `bool` | Alarm is equipped |
 | `pets_allowed` | `bool` | Pets are allowed |
 | `self_sustainable` | `bool` | The house is self sustainable, green, carbon neutral |
+| `auction_close_timestamp` | `int` | Unix timestamp when the auction  gets closed. |
+| `viewing_times` | `string` | Viewing times of the property, encoded as `%s-%s` where first value is starting time, and second time is closing time. The times are encoded as time in minutes since midnight - 09:00 would become `9*60 = 540`, and 18:30 would be `18*60 + 30 = 1110`. This means that the time must not exceed `1440`. If it does, the server would return an error. |
 
 __Response__
 
@@ -139,3 +141,38 @@ __Response in case of failure__
   "error":"invalid token",
 }
 ```
+
+---
+
+## Property information
+
+```
+GET /api/v1/property/:id
+```
+
+__Response__
+
+```
+Status: 200 OK
+
+{
+  "eircode":"D09FW22",
+  "asking_price":36500000,
+  "description":"The Helix is a multi-purpose venue located on the Dublin City University Glasnevin campus in Dublin. It was officially opened by then President of Ireland, Mary McAleese on the 21 October 2002. The Helix consists of a Concert Hall, Theatre, Studio Theatre, Exhibition Area, Artists in Residence Studios and full support spaces.",
+  "bedrooms": 0,
+  "bathrooms": 20,
+  "area": 12000,
+  "garage": false,
+  "parking": true
+  "alarm"
+  "pets_allowed": false
+  "self_sustainable": false,
+  "auction_close_timestamp": 1524416400,
+  "viewing_times": "540-1080",
+}
+```
+
+The response contains similar fields as `POST /api/v1/property/new`
+
+---
+
