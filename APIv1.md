@@ -20,7 +20,7 @@ Status: 200 OK
   {
     "url": "/property/1",
     "id": 1,
-    "name": "Expensive Dublin Shed",
+    "eircode":"H17HER3",
     "asking_price": 400000,
     "last_bid_price": 700000,
     "auction_close_timestamp": 6363737375,
