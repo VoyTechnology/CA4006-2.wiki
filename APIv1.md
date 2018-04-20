@@ -23,7 +23,7 @@ Status: 200 OK
     "name": "Expensive Dublin Shed",
     "asking_price": 400000,
     "last_bid_price": 700000,
-    "time_remaining_seconds": 120,
+    "auction_close_timestamp": 6363737375,
   }
 ]
 ```
