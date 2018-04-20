@@ -102,3 +102,40 @@ Status: 403 Forbidden
 ```
 
 ---
+
+## Create Property
+
+```
+POST /property/new
+```
+
+__Parameters__
+
+| Name | Type | Description |
+|----------|--------|-----------------|
+| `token` | `string` | User token used to make sure the user is logged in |
+| `eircode` | `string` | Eircode of the property |
+| `description` | `string` | User defined description, in Markdown, plain text or (escaped) HTML |
+| `asking_price` | `int` | Minimum request price |
+| `bedrooms` | `int` | Number of bathrooms |
+| `bathrooms` | `int` | Number of bathrooms |
+| `area` | `int` | Area of the house |
+| `garage` | `bool` | Has garage, both for houses and apartments |
+| `parking` | `bool` | Parking available |
+| `alarm` | `bool` | Alarm is equipped |
+| `pets_allowed` | `bool` | Pets are allowed |
+| `self_sustainable` | `bool` | The house is self sustainable, green, carbon neutral |
+
+__Response__
+
+```
+Status: 200 OK
+```
+
+__Response in case of failure__
+
+```
+{
+  "error":"invalid token",
+}
+```
