@@ -176,3 +176,12 @@ The response contains similar fields as `POST /api/v1/property/new`
 
 ---
 
+## Bidding
+
+This is a websocket connection. All communication is done using JSON.
+
+```
+WS /api/v1/property/:id/bid
+```
+
+> TODO: DEFINE THIS API
