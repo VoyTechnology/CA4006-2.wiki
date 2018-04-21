@@ -23,6 +23,7 @@ Status: 200 OK
     "eircode":"H17HER3",
     "asking_price": 400000,
     "last_bid_price": 700000,
+    "posted_timestamp": 363737465,
     "auction_close_timestamp": 6363737375,
   }
 ]
