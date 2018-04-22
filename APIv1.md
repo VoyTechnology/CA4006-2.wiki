@@ -128,7 +128,8 @@ __Parameters__
 | `alarm` | `bool` | Alarm is equipped |
 | `pets_allowed` | `bool` | Pets are allowed |
 | `self_sustainable` | `bool` | The house is self sustainable, green, carbon neutral |
-| `auction_close_timestamp` | `int` | Unix timestamp when the auction  gets closed. |
+| `auction_close_timestamp` | `int` | Unix timestamp in seconds when the auction  gets closed. |
+| `posted_timestamp` | `int` | Unix timestamp in seconds when the property was posted. |
 | `viewing_times` | `string` | Viewing times of the property, encoded as `%s-%s` where first value is starting time, and second time is closing time. The times are encoded as time in minutes since midnight - 09:00 would become `9*60 = 540`, and 18:30 would be `18*60 + 30 = 1110`. This means that the time must not exceed `1440`. If it does, the server would return an error. |
 
 This table also serves as the primary definition for what is stored.
